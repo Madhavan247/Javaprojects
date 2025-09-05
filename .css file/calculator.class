@@ -1,0 +1,61 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class calculator {
+   public calculator() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      System.out.println("Enter first number:");
+      double var2 = var1.nextDouble();
+      System.out.println("Enter second number:");
+      double var4 = var1.nextDouble();
+      System.out.println("Using operators (+, -, *, /, %):");
+      char var6 = var1.next().charAt(0);
+      double var7 = 0.0;
+      boolean var9 = true;
+      switch (var6) {
+         case '%':
+            if (var4 != 0.0) {
+               var7 = var2 % var4;
+            } else {
+               System.out.println("Cannot take modulus by zero.");
+               var9 = false;
+            }
+            break;
+         case '&':
+         case '\'':
+         case '(':
+         case ')':
+         case ',':
+         case '.':
+         default:
+            System.out.println("Invalid operator.");
+            var9 = false;
+            break;
+         case '*':
+            var7 = var2 * var4;
+            break;
+         case '+':
+            var7 = var2 + var4;
+            break;
+         case '-':
+            var7 = var2 - var4;
+            break;
+         case '/':
+            if (var4 != 0.0) {
+               var7 = var2 / var4;
+            } else {
+               System.out.println("Cannot divide by zero.");
+               var9 = false;
+            }
+      }
+
+      if (var9) {
+         System.out.println("" + var2 + " " + var6 + " " + var4 + " = " + var7);
+      }
+
+      var1.close();
+   }
+}
